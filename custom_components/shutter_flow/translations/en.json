@@ -11,6 +11,17 @@
     },
     "abort": {
       "already_configured": "Shutter Flow is already configured."
+    },
+    "exceptions": {
+      "shutters_only": {
+        "message": "Only existing cover entities with the shutter device class can be controlled."
+      },
+      "position_required": {
+        "message": "A position from 0 to 100 is required for this command."
+      },
+      "position_unexpected": {
+        "message": "A position can only be provided with the set_position command."
+      }
     }
   }
 }

@@ -1,0 +1,34 @@
+control:
+  name: Control shutter
+  description: Open, close, stop, or move a shutter to a percentage position.
+  fields:
+    entity_id:
+      name: Shutters
+      description: Home Assistant cover entities for the shutters to control.
+      required: true
+      selector:
+        entity:
+          filter:
+            - domain: cover
+              device_class: shutter
+          multiple: true
+    command:
+      name: Command
+      required: true
+      selector:
+        select:
+          options:
+            - open
+            - close
+            - stop
+            - set_position
+    position:
+      name: Position
+      description: 0 is closed and 100 is fully open. Required for set_position.
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+          mode: slider
