@@ -1,25 +1,21 @@
 # Shutter Flow
 
-A Home Assistant custom integration with a separate frontend.
+A Home Assistant custom integration with a Lovelace dashboard card.
 
 ## Project structure
 
 ```text
 custom_components/shutter_flow/
   backend/       Python domain, API, services, and entity platforms
-  frontend/      Files bundled for delivery to the Home Assistant frontend
+  frontend/      Lovelace card, loaded by Home Assistant
   translations/
-frontend/
-  src/           TypeScript/Lit frontend source
-  public/        Static assets used by the frontend build
 tests/
   backend/       Backend and config-flow tests
-  frontend/      Frontend tests
 ```
 
 ## Development setup
 
-1. Create a virtual environment with Python 3.13 or newer.
+1. Create a virtual environment with a Python version supported by your target Home Assistant release.
 2. Install test dependencies:
 
    ```powershell
@@ -32,17 +28,13 @@ tests/
    python -m pytest
    ```
 
-Frontend dependencies and build commands are managed separately:
-
-```powershell
-cd frontend
-npm install
-npm run build
-```
-
-The build output is copied into `custom_components/shutter_flow/frontend/`, keeping
-the source and the packaged distribution separate.
-
 ## Installation
 
 Copy `custom_components/shutter_flow` into your Home Assistant configuration directory, restart Home Assistant, then add **Shutter Flow** from **Settings > Devices & services**.
+
+The integration loads the card in the Home Assistant frontend automatically.
+After setup, add the **Shutter Flow** card from the dashboard card picker, or use:
+
+```yaml
+type: custom:shutter-flow-card
+```
