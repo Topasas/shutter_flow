@@ -1,0 +1,16 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Shutter Flow",
+        "description": "Configure the Shutter Flow integration.",
+        "data": {
+          "name": "Name"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Shutter Flow is already configured."
+    }
+  }
+}
